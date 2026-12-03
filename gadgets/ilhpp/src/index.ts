@@ -22,6 +22,7 @@ mw.messages.set(messages);
 const _ = getPreferences();
 
 // Deactivate if MF Visual editor is active, activate otherwise
+// Note that this section runs whenever MF is active, even on a desktop device
 if (mw.config.get('wgMFMode')) {
   void import('mobile.startup').then(({ getOverlayManager }) => {
     getOverlayManager(); // Forcibly make .mw-overlays-container to be available
@@ -51,6 +52,8 @@ if (isMobileDevice()) {
 } else {
   runDesktop();
 }
+
+document.documentElement.classList.add('ilhpp-initialized');
 
 export {
   type Preferences,
